@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_IPBLACKLIST</name>
+    <author>Michaël Bégin</author>
+    <creationDate>2026-12</creationDate>
+    <version>1.0.0</version>
+    <license>GNU General Public License version 2 or later</license>
+    <description>PLG_SYSTEM_IPBLACKLIST_XML_DESCRIPTION</description>
+    <namespace path="src">Mbegin\Plugin\System\IpBlacklist</namespace>
+    <files>
+        <folder plugin="ipblacklist">services</folder>
+        <folder>src</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/plg_system_ipblacklist.ini</language>
+        <language tag="en-GB">en-GB/plg_system_ipblacklist.sys.ini</language>
+        <language tag="fr-FR">fr-FR/plg_system_ipblacklist.ini</language>
+        <language tag="fr-FR">fr-FR/plg_system_ipblacklist.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="file" type="text" default=""
+                       label="PLG_SYSTEM_IPBLACKLIST_FILE"
+                       description="PLG_SYSTEM_IPBLACKLIST_FILE_DESC" />
+                <field name="ipheader" type="text" default=""
+                       label="PLG_SYSTEM_IPBLACKLIST_IPHEADER"
+                       description="PLG_SYSTEM_IPBLACKLIST_IPHEADER_DESC" />
+                <field name="block" type="radio" default="0"
+                       layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_IPBLACKLIST_BLOCK"
+                       description="PLG_SYSTEM_IPBLACKLIST_BLOCK_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="detaillog" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_IPBLACKLIST_DETAILLOG"
+                       description="PLG_SYSTEM_IPBLACKLIST_DETAILLOG_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="max404" type="number" default="5" min="1"
+                       label="PLG_SYSTEM_IPBLACKLIST_MAX404" />
+                <field name="window" type="number" default="600" min="10"
+                       label="PLG_SYSTEM_IPBLACKLIST_WINDOW" />
+                <field name="ignorebots" type="radio" default="1"
+                       layout="joomla.form.field.radio.switcher"
+                       label="PLG_SYSTEM_IPBLACKLIST_IGNOREBOTS"
+                       description="PLG_SYSTEM_IPBLACKLIST_IGNOREBOTS_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="whitelist" type="textarea" rows="5" cols="40" default="127.0.0.1"
+                       label="PLG_SYSTEM_IPBLACKLIST_WHITELIST"
+                       description="PLG_SYSTEM_IPBLACKLIST_WHITELIST_DESC" />
+                <field name="patterns" type="textarea" rows="14" cols="40"
+                       label="PLG_SYSTEM_IPBLACKLIST_PATTERNS"
+                       description="PLG_SYSTEM_IPBLACKLIST_PATTERNS_DESC"
+                       default="wp-content&#10;wp-admin&#10;wp-includes&#10;wp-json&#10;wp-login&#10;xmlrpc.php&#10;.env&#10;.git/&#10;.svn/&#10;.aws/&#10;credentials.json&#10;web.config&#10;cache.php&#10;this-path-should-not-exist&#10;pathscan-&#10;global-protect&#10;globalprotect&#10;ssl-vpn&#10;tmui/&#10;vdesk&#10;cgi/getauthmethods&#10;phpmyadmin&#10;eval-stdin.php&#10;uploader.php&#10;.nuxt/&#10;api/v1/namespaces&#10;api/v1/monitor&#10;api/usage/stats&#10;com_os_cck&#10;simple-file-list&#10;updraftplus&#10;greenshift&#10;settings_backup.json" />
+                <field name="uapatterns" type="textarea" rows="6" cols="40"
+                       label="PLG_SYSTEM_IPBLACKLIST_UAPATTERNS"
+                       description="PLG_SYSTEM_IPBLACKLIST_UAPATTERNS_DESC"
+                       default="zgrab&#10;masscan&#10;nikto&#10;sqlmap&#10;nmap&#10;dirbuster&#10;gobuster&#10;wpscan&#10;nuclei&#10;fuzz faster" />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
